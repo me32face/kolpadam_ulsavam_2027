@@ -84,7 +84,17 @@ export default function PondRenovation({ lang }) {
                       onClick={() => copyText(f.value, f.key)}
                       aria-label={`Copy ${f.label}`}
                     >
-                      {copiedField === f.key ? <Check size={15} /> : <Copy size={15} />}
+                      {copiedField === f.key ? (
+                        <>
+                          <Check size={14} aria-hidden="true" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={14} aria-hidden="true" />
+                          <span>Copy</span>
+                        </>
+                      )}
                     </button>
                   )}
                 </div>

@@ -22,12 +22,12 @@ export default function Sponsors({ lang }) {
               style={{ borderTopColor: sp.accent, '--stagger': idx }}
               className="sponsor-card reveal-item"
             >
-              <h4>{sp.name}</h4>
+              <h4>{isMl ? sp.name : sp.nameEn || sp.name}</h4>
               <div className="sponsor-tagline">{sp.tagline}</div>
               <p className="sponsor-services">{sp.services}</p>
               <div className="sponsor-location">
                 <MapPin size={13} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
-                {sp.location}
+                {isMl ? sp.location : sp.locationEn || sp.location}
               </div>
               <div className="phone-pill-list" style={{ marginTop: '0.4rem' }}>
                 {sp.phones.map((num) => (

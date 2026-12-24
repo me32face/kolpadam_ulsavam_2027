@@ -7,7 +7,14 @@ export default function Donors({ lang }) {
   const [query, setQuery] = useState('');
   const isMl = lang === 'ml';
 
-  const list = tab === 'rice' ? festivalData.riceDonors : festivalData.oilDonors;
+  const list =
+    tab === 'rice'
+      ? isMl
+        ? festivalData.riceDonors
+        : festivalData.riceDonorsEn
+      : isMl
+        ? festivalData.oilDonors
+        : festivalData.oilDonorsEn;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

@@ -19,7 +19,9 @@ export default function OfferingsStrip({ lang }) {
                   : festivalData.specialOfferings.flowerEn}
               </span>
               <strong className="offering-banner-value">
-                {festivalData.specialOfferings.flowerDonor}
+                {isMl
+                  ? festivalData.specialOfferings.flowerDonor
+                  : festivalData.specialOfferings.flowerDonorEn}
               </strong>
             </div>
           </div>
@@ -34,7 +36,10 @@ export default function OfferingsStrip({ lang }) {
               </span>
             </h4>
             <ul className="offering-list-grid">
-              {festivalData.specialOfferings.jeevathaDonors.map((d) => (
+              {(isMl
+                ? festivalData.specialOfferings.jeevathaDonors
+                : festivalData.specialOfferings.jeevathaDonorsEn
+              ).map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ul>

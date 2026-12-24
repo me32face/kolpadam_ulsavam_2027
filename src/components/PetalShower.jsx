@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const PETALS = Array.from({ length: 28 }, (_, i) => ({
   id: i,
-  left: `${(i * 3.7 + (i % 5) * 4) % 98}%`,
+  left: `${(i * 3.7 + (i % 5) * 4) % 96}%`,
   delay: `${(i % 7) * 0.14}s`,
   duration: `${3.2 + (i % 5) * 0.55}s`,
   size: `${11 + (i % 4) * 4}px`,
@@ -39,11 +39,13 @@ export default function PetalShower({ active, lang, onDone }) {
           }}
         />
       ))}
-      <div className="blessing-toast">
-        <span>ॐ</span>{' '}
-        {isMl
-          ? 'ഓം ഭദ്രകാളിയേ നമഃ — പുഷ്പാർച്ചന സമർപ്പിച്ചു'
-          : 'Om Bhadrakaliye Namah — Pushparchana Offered'}
+      <div className="blessing-toast" role="status" aria-live="polite">
+        <span aria-hidden="true">ॐ</span>
+        <span>
+          {isMl
+            ? 'ഓം ഭദ്രകാളിയേ നമഃ — പുഷ്പാർച്ചന സമർപ്പിച്ചു'
+            : 'Om Bhadrakaliye Namah — Pushparchana Offered'}
+        </span>
       </div>
     </div>
   );

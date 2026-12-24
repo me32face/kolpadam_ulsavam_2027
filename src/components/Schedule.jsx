@@ -151,7 +151,7 @@ export default function Schedule({ lang }) {
           <div className="day-sponsors-box">
             <h4>{isMl ? current.sponsorsHeadingMl : current.sponsorsHeadingEn}</h4>
             <div className="day-sponsors-grid">
-              {current.sponsors.map((sp, i) => (
+              {(isMl ? current.sponsors : current.sponsorsEn).map((sp, i) => (
                 <div className="day-sponsor-item" key={i}>
                   {sp}
                 </div>

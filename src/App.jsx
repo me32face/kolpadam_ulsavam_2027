@@ -19,7 +19,7 @@ import { useScrollReveal } from './hooks/useReveal.js';
 export default function App() {
   const [lang, setLang] = useState('ml');
   const [lightbox, setLightbox] = useState(null);
-  const [petalsActive, setPetalsActive] = useState(false);
+  const [petalBurst, setPetalBurst] = useState(0);
 
   useScrollReveal();
 
@@ -27,16 +27,17 @@ export default function App() {
     <>
       <ScrollProgressAndTop />
       <PetalShower
-        active={petalsActive}
+        key={petalBurst}
+        active={petalBurst > 0}
         lang={lang}
-        onDone={() => setPetalsActive(false)}
+        onDone={() => setPetalBurst(0)}
       />
       <Navbar lang={lang} setLang={setLang} />
       <main>
         <Hero
           lang={lang}
           onOpenImage={setLightbox}
-          onOfferFlowers={() => setPetalsActive(true)}
+          onOfferFlowers={() => setPetalBurst((c) => c + 1)}
         />
         <div className="kasavu-divider kasavu-animated" aria-hidden="true" />
         <div className="reveal"><AboutInvitation lang={lang} /></div>
