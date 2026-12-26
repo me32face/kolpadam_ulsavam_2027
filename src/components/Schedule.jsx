@@ -17,6 +17,7 @@ function getEventIcon(ev) {
 
 export default function Schedule({ lang }) {
   const [activeDay, setActiveDay] = useState(1);
+  const [pulseDay, setPulseDay] = useState(null);
   const isMl = lang === 'ml';
 
   useEffect(() => {
@@ -42,6 +43,11 @@ export default function Schedule({ lang }) {
 
   const jumpToDay = (id) => {
     setActiveDay(id);
+    setPulseDay(id);
+    setTimeout(() => {
+      setPulseDay((prev) => (prev === id ? null : prev));
+    }, 1300);
+
     const el = document.getElementById(`day-${id}`);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -58,14 +64,22 @@ export default function Schedule({ lang }) {
           </h2>
           <div className="title-ornament" />
         </div>
+      </div>
 
-        <div className="day-jump-bar" role="navigation" aria-label={isMl ? 'ദിവസങ്ങളിലേക്ക്' : 'Jump to Day'}>
-          <div className="day-tabs">
+      <div className="day-jump-bar" role="navigation" aria-label={isMl ? 'ദിവസങ്ങളിലേക്ക്' : 'Jump to Day'}>
+        <div className="container">
+          <div className="day-tabs day-tabs-sliding">
+            <span
+              className="day-tab-indicator"
+              aria-hidden="true"
+              style={{ transform: `translateX(${(activeDay - 1) * 100}%)` }}
+            />
             {festivalData.days.map((day) => (
               <button
                 key={day.id}
                 type="button"
                 className={`day-tab ${activeDay === day.id ? 'active' : ''}`}
+                aria-current={activeDay === day.id ? 'true' : undefined}
                 onClick={() => jumpToDay(day.id)}
               >
                 <strong className="day-tab-full">{isMl ? day.labelMl : day.labelEn}</strong>
@@ -78,13 +92,19 @@ export default function Schedule({ lang }) {
             ))}
           </div>
         </div>
+      </div>
 
+      <div className="container">
         <div className="stacked-days">
           {festivalData.days.map((day, dayIndex) => {
             const nextDay = festivalData.days[dayIndex + 1];
             return (
               <div key={day.id} id={`day-${day.id}`} className="day-block">
-                <div className="day-banner day-banner-prominent reveal-item">
+                <div
+                  className={`day-banner day-banner-prominent reveal-item ${
+                    pulseDay === day.id ? 'day-banner-pulse' : ''
+                  }`}
+                >
                   <span className="day-pill-num">
                     {isMl ? day.labelMl : day.labelEn}
                   </span>

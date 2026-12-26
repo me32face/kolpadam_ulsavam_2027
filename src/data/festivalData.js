@@ -155,10 +155,6 @@ export const festivalData = {
           titleMl: 'അന്നദാനം',
           titleEn: 'Annadanam (Sacred Feast)',
           highlight: true,
-          noteMl:
-            'കരഗതമായ സൗഭാഗ്യങ്ങൾ ഏറെ ഉണ്ടെങ്കിലും കോൽപ്പാടത്തമ്മയുടെ തിരുസന്നിധിയിൽ നിന്നും ലഭിക്കുന്ന ഒരുപിടി അന്നം ശ്രേയസ്കരവും പുണ്യവുമാണ്.',
-          noteEn:
-            'Receiving a handful of sacred food from the sanctum of Kolpadathamma is deeply auspicious and blessed.',
           sponsorMl:
             'നേർച്ചയായി നടത്തുന്നത്: വടക്കേക്കര പ്ലാംതോട്ടത്തിൽ ബാബുപിള്ളയുടെ (അജയകുമാർ) സ്മരണാർത്ഥം കുടുംബാംഗങ്ങൾ',
           sponsorEn:
@@ -253,7 +249,17 @@ export const festivalData = {
           sponsorMl: 'നേർച്ചയായി നടത്തുന്നത്: ഹരീഷ്കുമാർ, ഹരിനിവാസ്, ആശ്രാമം',
           sponsorEn: 'Offering by: Hareesh Kumar, Hari Nivas, Asramam',
         },
-        { timeMl: 'തുടർന്ന്', timeEn: 'Followed by', titleMl: 'അന്നദാനം', titleEn: 'Annadanam' },
+        {
+          timeMl: 'തുടർന്ന്',
+          timeEn: 'Followed by',
+          titleMl: 'അന്നദാനം',
+          titleEn: 'Annadanam',
+          highlight: true,
+          noteMl:
+            'കരഗതമായ സൗഭാഗ്യങ്ങൾ ഏറെ ഉണ്ടെങ്കിലും കോൽപ്പാടത്തമ്മയുടെ തിരുസന്നിധിയിൽ നിന്നും ലഭിക്കുന്ന ഒരുപിടി അന്നം ശ്രേയസ്കരവും പുണ്യവുമാണ്.',
+          noteEn:
+            'Receiving a handful of sacred food from the sanctum of Kolpadathamma is deeply auspicious and blessed.',
+        },
         {
           timeMl: 'വൈകു. 4.30',
           timeEn: '4:30 PM',
