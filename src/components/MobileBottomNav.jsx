@@ -16,14 +16,18 @@ export default function MobileBottomNav({ lang }) {
   useEffect(() => {
     const sectionIds = items.map((i) => i.id);
     const onScroll = () => {
-      const scrollPos = window.scrollY + window.innerHeight * 0.35;
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
+      const marker = window.innerHeight * 0.38;
+      let current = sectionIds[0];
+      for (let i = 0; i < sectionIds.length; i++) {
         const el = document.getElementById(sectionIds[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActive(sectionIds[i]);
-          break;
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= marker) {
+            current = sectionIds[i];
+          }
         }
       }
+      setActive(current);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();

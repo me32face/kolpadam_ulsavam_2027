@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
@@ -18,10 +18,15 @@ import { useScrollReveal } from './hooks/useReveal.js';
 
 export default function App() {
   const [lang, setLang] = useState('ml');
+  const [largeText, setLargeText] = useState(false);
   const [lightbox, setLightbox] = useState(null);
   const [petalBurst, setPetalBurst] = useState(0);
 
   useScrollReveal();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('large-text', largeText);
+  }, [largeText]);
 
   return (
     <>
@@ -32,7 +37,12 @@ export default function App() {
         lang={lang}
         onDone={() => setPetalBurst(0)}
       />
-      <Navbar lang={lang} setLang={setLang} />
+      <Navbar
+        lang={lang}
+        setLang={setLang}
+        largeText={largeText}
+        setLargeText={setLargeText}
+      />
       <main>
         <Hero
           lang={lang}
@@ -41,7 +51,7 @@ export default function App() {
         />
         <div className="kasavu-divider kasavu-animated" aria-hidden="true" />
         <div className="reveal"><AboutInvitation lang={lang} /></div>
-        <div className="reveal"><Schedule lang={lang} /></div>
+        <Schedule lang={lang} />
         <div className="reveal"><Donors lang={lang} /></div>
         <div className="reveal"><OfferingsStrip lang={lang} /></div>
         <div className="reveal"><RitualsAndNotices lang={lang} /></div>

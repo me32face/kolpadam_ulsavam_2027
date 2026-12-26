@@ -32,6 +32,12 @@ export default function Footer({ lang }) {
           <div>
             <h4>{isMl ? 'ബന്ധപ്പെടുക' : 'Contact'}</h4>
             <ul className="footer-links">
+              <li style={{ gridColumn: '1 / -1' }}>
+                <a href={`tel:${festivalData.committee.secretaryPhoneHref}`}>
+                  <Phone size={13} style={{ verticalAlign: '-2px', marginRight: '6px' }} />
+                  {festivalData.committee.secretaryPhone} ({isMl ? 'ക്ഷേത്ര സെക്രട്ടറി' : 'Kshethram Secretary'})
+                </a>
+              </li>
               {festivalData.temple.phones.map((p) => (
                 <li key={p}>
                   <a href={`tel:${p}`}>

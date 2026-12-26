@@ -60,6 +60,18 @@ export default function AboutInvitation({ lang }) {
               </strong>
             </div>
 
+            <div className="committee-row">
+              <span>{isMl ? 'ക്ഷേത്ര സെക്രട്ടറി' : 'Kshethram Secretary'}</span>
+              <a
+                href={`tel:${festivalData.committee.secretaryPhoneHref}`}
+                className="phone-pill"
+                style={{ padding: '0.3rem 0.72rem', fontSize: '0.84rem' }}
+              >
+                <Phone size={13} />
+                <span>{festivalData.committee.secretaryPhone}</span>
+              </a>
+            </div>
+
             <div style={{ marginTop: '1.2rem' }}>
               <span style={{ fontSize: '0.85rem', color: 'rgba(255,248,234,0.8)' }}>
                 {isMl ? 'ക്ഷേത്ര ഫോൺ നമ്പറുകൾ' : 'Temple Contact Numbers'}

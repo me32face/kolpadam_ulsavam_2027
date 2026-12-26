@@ -71,6 +71,8 @@ export const festivalData = {
     convenerEn: 'Sreelal',
     treasurerMl: 'വിശാഖ്',
     treasurerEn: 'Vishakh',
+    secretaryPhone: '+91 94967 27076',
+    secretaryPhoneHref: '+919496727076',
     phone: '9497875020',
   },
   days: [

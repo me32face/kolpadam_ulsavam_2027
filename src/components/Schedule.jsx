@@ -1,40 +1,50 @@
-import { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Clock, Music, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Clock, Flame, Music, Sparkles, Sun } from 'lucide-react';
 import { festivalData } from '../data/festivalData.js';
+
+function getEventIcon(ev) {
+  if (ev.cultural) return <Music size={15} />;
+  if (ev.highlight) return <Sparkles size={15} />;
+  const timeText = ev.timeMl || '';
+  if (timeText.includes('വൈക') || timeText.includes('രാത്രി')) {
+    return <Flame size={15} />;
+  }
+  if (timeText.includes('രാവിലെ') || timeText.includes('ഉച്ച')) {
+    return <Sun size={15} />;
+  }
+  return <Clock size={15} />;
+}
 
 export default function Schedule({ lang }) {
   const [activeDay, setActiveDay] = useState(1);
-  const [slideDir, setSlideDir] = useState('next');
-  const touchStartX = useRef(null);
-  const touchStartY = useRef(null);
   const isMl = lang === 'ml';
-  const current = festivalData.days.find((d) => d.id === activeDay) || festivalData.days[0];
 
-  const selectDay = (nextId) => {
-    if (nextId === activeDay || nextId < 1 || nextId > festivalData.days.length) return;
-    setSlideDir(nextId > activeDay ? 'next' : 'prev');
-    setActiveDay(nextId);
-  };
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e) => {
-    if (touchStartX.current === null || touchStartY.current === null) return;
-    const dx = e.changedTouches[0].clientX - touchStartX.current;
-    const dy = e.changedTouches[0].clientY - touchStartY.current;
-    touchStartX.current = null;
-    touchStartY.current = null;
-
-    // Trigger only for clear horizontal swipes
-    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-      if (dx < 0 && activeDay < festivalData.days.length) {
-        selectDay(activeDay + 1);
-      } else if (dx > 0 && activeDay > 1) {
-        selectDay(activeDay - 1);
+  useEffect(() => {
+    const onScroll = () => {
+      const marker = window.innerHeight * 0.35;
+      let currentId = 1;
+      for (const day of festivalData.days) {
+        const el = document.getElementById(`day-${day.id}`);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= marker) {
+            currentId = day.id;
+          }
+        }
       }
+      setActiveDay(currentId);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const jumpToDay = (id) => {
+    setActiveDay(id);
+    const el = document.getElementById(`day-${id}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -49,115 +59,98 @@ export default function Schedule({ lang }) {
           <div className="title-ornament" />
         </div>
 
-        <div className="day-tabs" role="tablist" aria-label="Festival Days">
-          {festivalData.days.map((day) => (
-            <button
-              key={day.id}
-              type="button"
-              role="tab"
-              aria-selected={activeDay === day.id}
-              className={`day-tab ${activeDay === day.id ? 'active' : ''}`}
-              onClick={() => selectDay(day.id)}
-            >
-              <strong className="day-tab-full">{isMl ? day.labelMl : day.labelEn}</strong>
-              <strong className="day-tab-short">{isMl ? `ദിവസം ${day.id}` : `Day ${day.id}`}</strong>
-              <span className="day-tab-date-full">{isMl ? day.dateMl : day.dateEn}</span>
-              <span className="day-tab-date-short">
-                {isMl ? `ജനു ${14 + day.id}` : `Jan ${14 + day.id}`}
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <div
-          key={current.id}
-          className={`tab-panel-animate ${slideDir === 'prev' ? 'slide-prev' : 'slide-next'}`}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-        >
-          <div className="day-banner">
-            <div className="day-banner-row">
+        <div className="day-jump-bar" role="navigation" aria-label={isMl ? 'ദിവസങ്ങളിലേക്ക്' : 'Jump to Day'}>
+          <div className="day-tabs">
+            {festivalData.days.map((day) => (
               <button
+                key={day.id}
                 type="button"
-                className="day-arrow-btn"
-                onClick={() => selectDay(activeDay - 1)}
-                disabled={activeDay === 1}
-                aria-label={isMl ? 'മുൻ ദിവസം' : 'Previous Day'}
+                className={`day-tab ${activeDay === day.id ? 'active' : ''}`}
+                onClick={() => jumpToDay(day.id)}
               >
-                <ChevronLeft size={18} />
+                <strong className="day-tab-full">{isMl ? day.labelMl : day.labelEn}</strong>
+                <strong className="day-tab-short">{isMl ? `ദിവസം ${day.id}` : `Day ${day.id}`}</strong>
+                <span className="day-tab-date-full">{isMl ? day.dateMl : day.dateEn}</span>
+                <span className="day-tab-date-short">
+                  {isMl ? `ജനു ${14 + day.id}` : `Jan ${14 + day.id}`}
+                </span>
               </button>
-              <div>
-                <h3>{isMl ? current.labelMl : current.labelEn}</h3>
-                <p className="day-banner-date">
-                  {isMl
-                    ? `${current.dateMl.replace(/\s+(\S+)$/, ' - $1')} (${current.malayalamDateMl})`
-                    : `${current.dateEn} (${current.malayalamDateEn})`}
-                </p>
-              </div>
-              <button
-                type="button"
-                className="day-arrow-btn"
-                onClick={() => selectDay(activeDay + 1)}
-                disabled={activeDay === festivalData.days.length}
-                aria-label={isMl ? 'അടുത്ത ദിവസം' : 'Next Day'}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-            {current.extraNoteMl && (
-              <p className="day-banner-note">
-                {isMl ? current.extraNoteMl : current.extraNoteEn}
-              </p>
-            )}
-            <div className="swipe-hint">
-              {isMl ? '← ദിവസങ്ങൾ മാറ്റാൻ സ്വൈപ്പ് ചെയ്യുക →' : '← Swipe left or right to switch days →'}
-            </div>
-          </div>
-
-          <div className="timeline">
-            {current.events.map((ev, idx) => (
-              <article
-                key={`${current.id}-${idx}`}
-                style={{ '--stagger': idx }}
-                className={`timeline-card timeline-stagger ${ev.highlight ? 'highlight' : ''} ${
-                  ev.cultural ? 'cultural' : ''
-                }`}
-              >
-                <div className="timeline-time">
-                  {ev.cultural ? (
-                    <Music size={15} />
-                  ) : ev.highlight ? (
-                    <Sparkles size={15} />
-                  ) : (
-                    <Clock size={15} />
-                  )}
-                  <span>{isMl ? ev.timeMl : ev.timeEn}</span>
-                </div>
-                <div>
-                  <div className="timeline-title">{isMl ? ev.titleMl : ev.titleEn}</div>
-                  {(ev.noteMl || ev.noteEn) && (
-                    <p className="timeline-note">{isMl ? ev.noteMl : ev.noteEn}</p>
-                  )}
-                  {(ev.sponsorMl || ev.sponsorEn) && (
-                    <span className="sponsor-tag">
-                      {isMl ? ev.sponsorMl : ev.sponsorEn}
-                    </span>
-                  )}
-                </div>
-              </article>
             ))}
           </div>
+        </div>
 
-          <div className="day-sponsors-box">
-            <h4>{isMl ? current.sponsorsHeadingMl : current.sponsorsHeadingEn}</h4>
-            <div className="day-sponsors-grid">
-              {(isMl ? current.sponsors : current.sponsorsEn).map((sp, i) => (
-                <div className="day-sponsor-item" key={i}>
-                  {sp}
+        <div className="stacked-days">
+          {festivalData.days.map((day, dayIndex) => {
+            const nextDay = festivalData.days[dayIndex + 1];
+            return (
+              <div key={day.id} id={`day-${day.id}`} className="day-block">
+                <div className="day-banner day-banner-prominent reveal-item">
+                  <span className="day-pill-num">
+                    {isMl ? day.labelMl : day.labelEn}
+                  </span>
+                  <h3>
+                    {isMl
+                      ? `${day.dateMl.replace(/\s+(\S+)$/, ' - $1')}`
+                      : day.dateEn}
+                  </h3>
+                  <p className="day-banner-date">
+                    ({isMl ? day.malayalamDateMl : day.malayalamDateEn})
+                  </p>
+                  {day.extraNoteMl && (
+                    <p className="day-banner-note">
+                      {isMl ? day.extraNoteMl : day.extraNoteEn}
+                    </p>
+                  )}
                 </div>
-              ))}
-            </div>
-          </div>
+
+                <div className="timeline">
+                  {day.events.map((ev, idx) => (
+                    <article
+                      key={`${day.id}-${idx}`}
+                      className={`timeline-card ${ev.highlight ? 'highlight' : ''} ${
+                        ev.cultural ? 'cultural' : ''
+                      }`}
+                    >
+                      <div className="timeline-time">
+                        {getEventIcon(ev)}
+                        <span>{isMl ? ev.timeMl : ev.timeEn}</span>
+                      </div>
+                      <div>
+                        <div className="timeline-title">{isMl ? ev.titleMl : ev.titleEn}</div>
+                        {(ev.noteMl || ev.noteEn) && (
+                          <p className="timeline-note">{isMl ? ev.noteMl : ev.noteEn}</p>
+                        )}
+                        {(ev.sponsorMl || ev.sponsorEn) && (
+                          <span className="sponsor-tag">
+                            {isMl ? ev.sponsorMl : ev.sponsorEn}
+                          </span>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="day-sponsors-box reveal-item">
+                  <h4>{isMl ? day.sponsorsHeadingMl : day.sponsorsHeadingEn}</h4>
+                  <div className="day-sponsors-grid">
+                    {day.sponsors.map((sp, i) => (
+                      <div className="day-sponsor-item" key={i}>
+                        {sp}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {nextDay && (
+                  <div className="next-day-divider" aria-hidden="true">
+                    <span>
+                      ✦ {isMl ? `തുടർന്ന് ${nextDay.labelMl}` : `${nextDay.labelEn} Follows Below`} ↓
+                    </span>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

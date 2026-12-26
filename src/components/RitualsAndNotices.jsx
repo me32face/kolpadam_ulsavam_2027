@@ -1,4 +1,4 @@
-import { AlertCircle, Flame } from 'lucide-react';
+import { AlertCircle, Flame, Sparkles, Volume2 } from 'lucide-react';
 import { festivalData } from '../data/festivalData.js';
 
 export default function RitualsAndNotices({ lang }) {
@@ -54,16 +54,33 @@ export default function RitualsAndNotices({ lang }) {
                 <p style={{ margin: 0, fontSize: '0.94rem' }}>{isMl ? n.ml : n.en}</p>
               </div>
             ))}
+          </div>
+        </div>
 
-            <div className="stage-credits">
-              <p style={{ margin: '0.25rem 0' }}>
-                <strong>{isMl ? 'സ്റ്റേജ് / പന്തൽവർക്സ്: ' : 'Stage & Pandal Works: '}</strong>
+        <div className="stage-credits-box reveal-item">
+          <div className="stage-credit-item">
+            <div className="stage-credit-icon" aria-hidden="true">
+              <Sparkles size={19} />
+            </div>
+            <div>
+              <div className="stage-credit-label">
+                {isMl ? 'സ്റ്റേജ് / പന്തൽവർക്സ്' : 'Stage & Pandal Works'}
+              </div>
+              <div className="stage-credit-value">
                 {isMl ? festivalData.stageCredits.pandalMl : festivalData.stageCredits.pandalEn}
-              </p>
-              <p style={{ margin: '0.25rem 0' }}>
-                <strong>{isMl ? 'ശബ്ദവും വെളിച്ചവും: ' : 'Sound & Lights: '}</strong>
-                {festivalData.stageCredits.sound}
-              </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="stage-credit-item">
+            <div className="stage-credit-icon" aria-hidden="true">
+              <Volume2 size={19} />
+            </div>
+            <div>
+              <div className="stage-credit-label">
+                {isMl ? 'ശബ്ദവും വെളിച്ചവും' : 'Sound & Lights'}
+              </div>
+              <div className="stage-credit-value">{festivalData.stageCredits.sound}</div>
             </div>
           </div>
         </div>

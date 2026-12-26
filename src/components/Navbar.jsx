@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Globe, Menu, X } from 'lucide-react';
 import { festivalData } from '../data/festivalData.js';
 
-export default function Navbar({ lang, setLang }) {
+export default function Navbar({ lang, setLang, largeText, setLargeText }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const isMl = lang === 'ml';
@@ -53,12 +53,22 @@ export default function Navbar({ lang, setLang }) {
         <div className="nav-actions">
           <button
             type="button"
+            className={`text-size-toggle ${largeText ? 'active' : ''}`}
+            onClick={() => setLargeText((prev) => !prev)}
+            aria-pressed={largeText}
+            aria-label={isMl ? 'വലിയ അക്ഷരം' : 'Toggle large text'}
+            title={isMl ? 'വലിയ അക്ഷരം (A+)' : 'Large text (A+)'}
+          >
+            <span>{largeText ? 'A-' : 'A+'}</span>
+          </button>
+          <button
+            type="button"
             className="lang-toggle"
             onClick={() => setLang(isMl ? 'en' : 'ml')}
             aria-label="Toggle language"
           >
-            <Globe size={15} />
-            <span>{isMl ? 'EN' : 'മലയാളം'}</span>
+            <Globe size={14} />
+            <span>{isMl ? 'EN' : 'ML'}</span>
           </button>
           <button
             type="button"

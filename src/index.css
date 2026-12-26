@@ -37,7 +37,7 @@ body {
   background-color: var(--ivory);
   color: var(--text-dark);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -158,6 +158,30 @@ a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+}
+
+.text-size-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 248, 234, 0.1);
+  border: 1px solid rgba(245, 208, 97, 0.45);
+  color: var(--gold-soft);
+  padding: 0.4rem 0.62rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.text-size-toggle:hover,
+.text-size-toggle.active {
+  background: var(--gold);
+  color: var(--crimson-deep);
+  border-color: var(--gold-bright);
 }
 
 .lang-toggle {
@@ -1165,6 +1189,10 @@ a {
   align-items: flex-start;
 }
 
+.nb-item:last-child {
+  margin-bottom: 0;
+}
+
 .nb-badge {
   min-width: 30px;
   height: 30px;
@@ -1178,16 +1206,50 @@ a {
   flex-shrink: 0;
 }
 
-.stage-credits {
-  margin-top: 1.4rem;
-  padding-top: 1.1rem;
-  border-top: 1px dashed rgba(212, 175, 55, 0.5);
-  font-size: 0.9rem;
-  color: var(--text-muted);
+.stage-credits-box {
+  margin-top: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  box-shadow: var(--shadow-soft);
 }
 
-.stage-credits strong {
-  color: var(--crimson);
+.stage-credit-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: #fff9ec;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.stage-credit-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--crimson-mid), var(--crimson-deep));
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.stage-credit-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--crimson-bright);
+  margin-bottom: 0.12rem;
+}
+
+.stage-credit-value {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--crimson-deep);
 }
 
 /* Pond Renovation */
@@ -1853,8 +1915,13 @@ a {
   }
 
   .lang-toggle {
-    padding: 0.32rem 0.62rem;
-    font-size: 0.75rem;
+    padding: 0.32rem 0.56rem;
+    font-size: 0.74rem;
+  }
+
+  .text-size-toggle {
+    padding: 0.32rem 0.48rem;
+    font-size: 0.72rem;
   }
 
   .mobile-menu-btn {
@@ -1986,33 +2053,33 @@ a {
   }
 
   .timeline-time {
-    font-size: 0.78rem;
+    font-size: 0.84rem;
     display: inline-flex;
     align-items: center;
-    padding: 0.18rem 0.55rem;
+    padding: 0.22rem 0.62rem;
     border-radius: 999px;
-    background: rgba(155, 27, 27, 0.08);
+    background: rgba(155, 27, 27, 0.1);
     width: fit-content;
-    margin-bottom: 0.12rem;
+    margin-bottom: 0.16rem;
   }
 
   .timeline-card.cultural .timeline-time {
-    background: rgba(245, 208, 97, 0.16);
+    background: rgba(245, 208, 97, 0.18);
   }
 
   .timeline-title {
-    font-size: 0.95rem;
-    line-height: 1.32;
+    font-size: 1.04rem;
+    line-height: 1.38;
   }
 
   .timeline-note {
-    font-size: 0.82rem;
-    line-height: 1.48;
+    font-size: 0.88rem;
+    line-height: 1.54;
   }
 
   .sponsor-tag {
-    font-size: 0.76rem;
-    padding: 0.22rem 0.55rem;
+    font-size: 0.8rem;
+    padding: 0.26rem 0.62rem;
   }
 
   /* Clean 2-Column Donor Tabs on Mobile */
@@ -2588,82 +2655,103 @@ a {
   box-shadow: 0 4px 12px rgba(74, 8, 8, 0.22);
 }
 
-/* Schedule Swipe & Directional Stagger Waterfall */
-.tab-panel-animate.slide-next {
-  animation: slideFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+/* Stacked Senior-Friendly Schedule & Sticky Quick-Jump Bar */
+.day-jump-bar {
+  position: sticky;
+  top: 66px;
+  z-index: 40;
+  padding: 0.45rem 0 0.7rem;
+  background: linear-gradient(180deg, rgba(247, 238, 214, 0.97) 75%, rgba(247, 238, 214, 0));
+  margin-bottom: 1.1rem;
 }
 
-.tab-panel-animate.slide-prev {
-  animation: slideFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+.day-jump-bar .day-tabs {
+  margin-bottom: 0;
 }
 
-@keyframes slideFromRight {
-  from { opacity: 0; transform: translateX(26px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideFromLeft {
-  from { opacity: 0; transform: translateX(-26px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.timeline-stagger {
-  opacity: 0;
-  animation: cardWaterfall 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  animation-delay: calc(min(var(--stagger, 0), 10) * 38ms);
-}
-
-@keyframes cardWaterfall {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.day-banner-row {
+.stacked-days {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.day-arrow-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(212, 175, 55, 0.55);
-  background: var(--card-bg);
-  color: var(--crimson);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
+.day-block {
+  scroll-margin-top: 145px;
 }
 
-.day-arrow-btn:hover:not(:disabled) {
-  background: var(--crimson);
+.day-banner-prominent {
+  max-width: 900px;
+  margin: 0 auto 1.4rem;
+  padding: 1.15rem 1.4rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffdf7, #f8ecd0);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(42, 4, 4, 0.08);
+}
+
+.day-pill-num {
+  display: inline-block;
+  padding: 0.24rem 0.85rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--crimson-mid), var(--crimson-deep));
   color: var(--gold-bright);
-  border-color: var(--crimson);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
 }
 
-.day-arrow-btn:disabled {
-  opacity: 0.28;
-  cursor: default;
+.next-day-divider {
+  max-width: 900px;
+  margin: 2.2rem auto 1.8rem;
+  text-align: center;
+  position: relative;
 }
 
-.swipe-hint {
-  display: none;
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--crimson-mid);
-  opacity: 0.75;
+.next-day-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(156, 116, 23, 0.55), transparent);
+}
+
+.next-day-divider span {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 1.1rem;
+  border-radius: 999px;
+  background: var(--ivory-warm);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  color: var(--crimson);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Senior-Friendly Large Text Mode (A+) */
+html.large-text .invitation-card p,
+html.large-text .timeline-note,
+html.large-text .ritual-list li,
+html.large-text .nb-item p,
+html.large-text .donor-card,
+html.large-text .offering-list-grid li,
+html.large-text .pond-card p,
+html.large-text .notice-download-desc {
+  font-size: 1.12rem;
+  line-height: 1.72;
+}
+
+html.large-text .timeline-title,
+html.large-text .offering-banner-value,
+html.large-text .stage-credit-value {
+  font-size: 1.22rem;
+}
+
+html.large-text .timeline-time,
+html.large-text .sponsor-tag,
+html.large-text .day-sponsor-item {
+  font-size: 0.98rem;
 }
 
 /* Notice Download & Share Actions */
@@ -2695,8 +2783,30 @@ a {
 
 /* Glowing Dot Pulse on Highlighted Mobile Timeline Events */
 @media (max-width: 768px) {
-  .swipe-hint {
-    display: block;
+  .day-jump-bar {
+    top: 53px;
+    padding: 0.35rem 0 0.55rem;
+  }
+
+  .day-block {
+    scroll-margin-top: 128px;
+  }
+
+  .day-banner-prominent {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .stage-credits-box {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    padding: 1.1rem;
+    margin-top: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .stage-credit-item {
+    padding: 0.7rem 0.85rem;
   }
 
   .notice-actions {
