@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
 import AboutInvitation from './components/AboutInvitation.jsx';
@@ -30,6 +31,7 @@ export default function App() {
 
   return (
     <>
+      <Analytics />
       <ScrollProgressAndTop />
       <PetalShower
         key={petalBurst}
